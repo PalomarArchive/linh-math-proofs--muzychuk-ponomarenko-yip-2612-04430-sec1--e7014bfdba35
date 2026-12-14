@@ -1,26 +1,37 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "Every direction graph is a CI-graph with respect to T Z"
+title: "Every direction graph is a CI-graph with respect to T ⋊ Z"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) established that when q → ∞ through prime powers, almost all direction graphs X(F_q, D) on the vector space F_q^2 are CI-graphs over the group G = T Z of translations and nonzero scalar multiplications, and asked in Section 1 whether every direction graph is a CI-graph. We prove that this holds for every finite field F_q and"
+abstract: "Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) established that when q → ∞ through prime powers, almost all direction graphs X(F_q, D) on the vector space F_q^2 are CI-graphs over the group G = T ⋊ Z of translations and nonzero scalar multiplications, and asked in Section 1 whether every direction graph is a CI-graph. We prove that this holds for every finite field F_q and every subset D ⊆ PG(1, F_q). Our proof yields a deterministic polynomial-time isomorphism test for Problem A whose exponent does not depend on the field degree."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1"
-date-released: "2026-12-11"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24963032"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24963032"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "direction graphs"
+  - "CI-graphs"
+  - "Babai criterion"
+  - "Zsigmondy theorem"
+  - "graph isomorphism"
+  - "finite fields"
 references:
   - type: article
     title: "On isomorphism testing of strongly regular direction graphs"
     authors:
-      - given-names: "Mikhael"
+      - given-names: "Mikhail"
         family-names: "Muzychuk"
       - given-names: "Ilia"
         family-names: "Ponomarenko"

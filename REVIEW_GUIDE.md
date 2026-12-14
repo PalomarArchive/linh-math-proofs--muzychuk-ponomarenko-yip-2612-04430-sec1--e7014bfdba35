@@ -1,7 +1,8 @@
-# Review guide: Every direction graph is a $CI$-graph with respect to $T \rtimes Z$
+# Review guide: Every direction graph is a CI-graph with respect to T ⋊ Z
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963032](https://doi.org/10.5281/zenodo.24963032)
 - **Source problem:** [arXiv:2612.04430](https://arxiv.org/abs/2612.04430)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -174,10 +175,28 @@ end MPY2612Sec1
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `MPY2612Sec1.PG1` | Projective line PG(1, F) over a field F, realized as Projectivization F (F × F) |
+| `MPY2612Sec1.directionGraph` | Direction graph X(F, D) on F^2 with distinct vertices u, v adjacent iff [u - v] ∈ D |
+| `MPY2612Sec1.affHomothety` | Affine homothety x ↦ c·x + b on F^2 (c ∈ F^×, b ∈ F^2) |
+| `MPY2612Sec1.translationScalarGroup` | Translation-scalar subgroup G = T ⋊ Z ≤ AGL(2, F) |
+| `MPY2612Sec1.IsGInvariant` | G-invariance of a simple graph X on Ω |
+| `MPY2612Sec1.IsCIGraph` | CI-graph property of X with respect to G (Definition 1.2 of arXiv:2612.04430) |
+| `MPY2612Sec1.EveryDirectionGraphIsCI` | Theorem 1.1: every direction graph X(F, D) over a finite field F is a CI-graph with respect to T ⋊ Z |
+| `MPY2612Sec1.exists_addEquiv_connSet_of_iso` | Prime-subfield affineness reduction (Theorem 4.1 of arXiv:2612.04430, proved in ModAffineness.lean via the BBBSSz/Ball direction theorem) |
+| `MPY2612Sec1.sylow_rigidity_semilinear` | Norm-fiber untwisting and Sylow-r rigidity (Lemmas 3.1 and 3.3, ModSylowRigidity.lean) |
+| `MPY2612Sec1.quadratic_semilinear` | Quadratic case q = s^2 via regulus incidence counting (Lemma 4.2, ModQuadratic.lean) |
+| `MPY2612Sec1.case64_semilinear` | Remaining Zsigmondy exception q = 64 (Lemma 4.3, ModCase64.lean) |
+| `MPY2612Sec1.main_target` | Affirmative resolution of the Section 1 open question (answer = true, EveryDirectionGraphIsCI) |
+
+- **Formalized scope:** Proves MPY2612Sec1.EveryDirectionGraphIsCI (with answer := true): for every finite field F and every subset D ⊆ PG(1, F), the direction graph X(F, D) is a CI-graph with respect to G = T ⋊ Z. Checked with lake build, leanchecker, and Comparator (–paranoid) using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+- **Mechanization boundary:** Theorem 1.1 (EveryDirectionGraphIsCI) and all mathematical dependencies used in its proof — including prime-subfield affineness (Theorem 4.1 of arXiv:2612.04430), the BBBSSz/Ball finite-field direction theorem, Zsigmondy's theorem, Babai's criterion, norm-fiber untwisting, Sylow-r rigidity, the quadratic regulus case q = s^2, and the q = 64 exception — are fully mechanized in Lean using only standard axioms (propext, Classical.choice, Quot.sound). The algorithmic runtime bound in Corollary 1.2 (deterministic O (q^4) enumeration over PΓL(2, F_q)) is prose-only in NOTE.pdf.
+- **Statement divergences from source paper:** None; formalizes the exact Section 1 open question of Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) verbatim.
 
 ## 3. Proof architecture and module map
+
+Defs.lean and Challenge.lean fix the definitions (PG1, directionGraph, affHomothety, translationScalarGroup, IsGInvariant, IsCIGraph, EveryDirectionGraphIsCI) and sanity anchors. ModSubfield.lean and ModBasics.lean develop finite-field subfield/Frobenius tools, small-degree/complement reductions, and Babai's criterion. ModDirDefs.lean, ModDirRedei.lean, ModDirLinearized.lean, and ModDirTheorem.lean formalize the BBBSSz/Ball direction theorem over finite fields, which ModAffineness.lean uses to prove prime-subfield affineness (exists_addEquiv_connSet_of_iso). ModZsigmondy.lean proves Zsigmondy's theorem for d >= 3, (p, d) != (2, 6); ModSylowRigidity.lean proves norm-fiber untwisting and Sylow-r rigidity; ModQuadratic.lean settles the quadratic case q = s^2; ModCase64.lean settles q = 64; and Solution.lean assembles the full proof of MPY2612Sec1.main_target.
 
 Total Lean source: **14 modules** (**10,386 lines**).
 
@@ -202,6 +221,7 @@ Total Lean source: **14 modules** (**10,386 lines**).
 
 - **Static forbidden-token scan:** `files=14 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (requires `pip install galois numpy pynauty`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
