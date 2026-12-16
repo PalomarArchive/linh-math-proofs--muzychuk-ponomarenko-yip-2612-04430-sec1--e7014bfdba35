@@ -1,9 +1,17 @@
 # Every direction graph is a CI-graph with respect to T ⋊ Z
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963032](https://doi.org/10.5281/zenodo.24963032)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963031](https://doi.org/10.5281/zenodo.24963031)  
 **Source Problem:** [arXiv:2612.04430](https://arxiv.org/abs/2612.04430)  
 **Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](proof-overview.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1/raw/main/proof-overview.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1/raw/main/NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24963031)
 
 Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) established that when q → ∞ through prime powers, almost all direction graphs X(F_q, D) on the vector space F_q^2 are CI-graphs over the group G = T ⋊ Z of translations and nonzero scalar multiplications, and asked in Section 1 whether every direction graph is a CI-graph. We prove that this holds for every finite field F_q and every subset D ⊆ PG(1, F_q). Our proof yields a deterministic polynomial-time isomorphism test for Problem A whose exponent does not depend on the field degree.
 
@@ -47,7 +55,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=14 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `82751a7e2ac3cd0b…`, `Defs.lean` `329039f005e96ba0…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
@@ -114,7 +122,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Every direction graph is a CI-graph with respect to T ⋊ Z},
   year         = {2026},
-  doi          = {10.5281/zenodo.24963032},
-  url          = {https://doi.org/10.5281/zenodo.24963032}
+  doi          = {10.5281/zenodo.24963031},
+  url          = {https://doi.org/10.5281/zenodo.24963031}
 }
 ```
