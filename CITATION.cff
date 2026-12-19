@@ -7,7 +7,7 @@ authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) established that when q → ∞ through prime powers, almost all direction graphs X(F_q, D) on the vector space F_q^2 are CI-graphs over the group G = T ⋊ Z of translations and nonzero scalar multiplications, and asked in Section 1 whether every direction graph is a CI-graph. We prove that this holds for every finite field F_q and every subset D ⊆ PG(1, F_q). Our proof yields a deterministic polynomial-time isomorphism test for Problem A whose exponent does not depend on the field degree."
+abstract: "Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) established that when q → ∞ through prime powers, almost all direction graphs X(F_q, D) on the vector space F_q^2 are CI-graphs over the group G = T ⋊ Z of translations and nonzero scalar multiplications, and asked in Section 1 whether every direction graph is a CI-graph. We prove—and formally verify in Lean 4—that this holds for every finite field F_q and every subset D ⊆ PG(1, F_q). As an informal corollary given in the accompanying research note (not formalized in Lean), this yields a deterministic polynomial-time isomorphism test for Problem A whose exponent does not depend on the field degree."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1"
 date-released: "2026-12-14"
